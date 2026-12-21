@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FULL BLEED: bat and ball across the whole TV - FULL BLEED</title>
+<meta name="description" content="Bat and ball for the 128K Spectrum, played across the whole television picture. The bats stand in the border, and the ball flies off the screen into the border and back with no seam. One player against the machine, or two.">
+<meta property="og:title" content="FULL BLEED: bat and ball across the whole TV - FULL BLEED">
+<meta property="og:description" content="Bat and ball for the 128K Spectrum, played across the whole television picture. The bats stand in the border, and the ball flies off the screen into the border and back with no seam. One player against the machine, or two.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://mikeynma.github.io/full-bleed/demos/the-game/">
+<meta property="og:image" content="https://mikeynma.github.io/full-bleed/shots/the-game/title.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="704">
+<meta property="og:image:height" content="576">
+<meta property="og:image:alt" content="FULL BLEED in cyan, yellow and magenta letters with a black ball over the B, the keys under it, a cyan bat in the left border and a magenta one in the right, yellow rails above and below">
+<link rel="canonical" href="https://mikeynma.github.io/full-bleed/demos/the-game/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://mikeynma.github.io/full-bleed/shots/the-game/title.png">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="../../favicon-32.png" type="image/png">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<link rel="preload" href="../../fonts/geist-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../site.css">
+<script src="/count.js" defer></script>
+</head>
+<body>
+<div class="tape" aria-hidden="true"></div>
+<div class="hubbar"><div class="wrap"><a href="https://mikeynma.github.io/spectrum/">&larr; All classic Spectrum games and demos</a></div></div>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="../../" aria-label="FULL BLEED, the front page"><img src="../../icon.png" width="32" height="32" alt=""><span>FULL BLEED</span></a>
+    <nav aria-label="Sections"><a href="#how">How it works</a><a href="#screens">Screens</a><a href="#download">Download</a><a href="../../#demos">The game</a></nav>
+  </div>
+</header>
+
+<main>
+<section class="hero wrap">
+  <div class="hero-text">
+    <p class="badges"><span class="badge m128K">128K</span><span class="date">21 December 2026</span></p>
+    <h1 class="title">FULL BLEED: bat and ball across the whole TV</h1>
+    <p class="lead">Bat and ball for the 128K Spectrum, played across the whole television picture. The bats stand in the border, and the ball flies off the screen into the border and back with no seam. One player against the machine, or two.</p>
+    <p>A Spectrum's picture is a screen in the middle with a plain coloured border round it, and games keep to the screen. FULL BLEED uses all of it. The name is a printer's term for a picture that runs right off the edge of the page; the colours are a printer's too: cyan, magenta, yellow and black.</p>
+    <div class="actions"><a class="btn" href="../../files/full-bleed.tap" download>Download the .tap <small>20 KB</small></a></div>
+  </div>
+  <figure class="hero-shot">
+    <video src="../../videos/the-game.mp4" poster="../../shots/the-game/title.png" width="1056" height="864" muted loop playsinline controls preload="metadata" aria-label="FULL BLEED: bat and ball across the whole TV: A game, filmed in our own emulator: the title plays itself, then a rally or two"></video>
+    <figcaption>A game, filmed in our own emulator: the title plays itself, then a rally or two.</figcaption>
+  </figure>
+</section>
+
+<section id="how" class="wrap">
+  <p class="eyebrow">The game</p>
+  <div class="tech">
+    <div class="tech-text">
+      <h2>The keys</h2>
+      <p><b>1</b> for one player, against the machine: the left bat, <b>Q</b> up and <b>A</b> down, or a Kempston joystick. <b>2</b> for two players: the right bat is <b>P</b> and <b>L</b>. <b>SPACE</b> stops a game. First to seven wins.</p><p>Nobody at the keys? The title plays itself, and a game left alone for 30 seconds goes back to it.</p>
+      <h2>How it plays</h2>
+      <p>Where the ball meets the bat sets its angle: flat off the middle, steep off the ends, and a moving bat adds a little. Each hit in a rally is faster than the last, and a note higher. The machine watches the ball, reacts a little late and doesn't always guess right, more so as a rally goes on.</p>
+      <h2>How the bats live in the border</h2>
+      <p>The border is one colour, set by <code>OUT ($FE)</code>. But it is drawn a line at a time, like everything else on the television. Change its colour while the beam is part of the way along a line and the line changes colour there: that's how the stripes of a loading tape get there. Do it at exactly the right moments and you can draw in the border.</p>
+<p>FULL BLEED draws all 240 lines of its field that way, 50 times a second. There are 458 different routines, one for every line there can be: a bat or not on each side, the ball or not, and where. Each takes exactly 228 T-states, the time the beam takes over a line. This one draws the left bat, a piece of ball just beside it, and the right bat:</p>
+<figure class="code"><figcaption><code>lines.asm</code> <span>one line of the field, exactly 228 T</span> <small>13 lines</small></figcaption><pre tabindex="0"><code><span class="l">line368:</span>
+        DELAY 26,A
+        out (c),h
+        out (c),d
+        out (c),e
+        ld a,6
+<span class="l">ln_613:</span>    dec a
+        jr nz,ln_613
+        DELAY 22,A
+        out (c),l
+        out (c),e
+        DELAY 12,A
+        ret</code></pre></figure>
+<p>Each <code>OUT (C)</code> changes the colour from that moment on: <code>H</code> is the left bat's, <code>D</code> the ball's, <code>E</code> the background, <code>L</code> the right bat's. The waits between them put each change in the right place along the line.</p>
+<p>Every frame the game writes a list of 240 addresses, one routine for each line, and points the stack at it. Then a <code>RET</code> jumps to the first line's routine, whose own <code>RET</code> jumps to the next, and so on down the screen. The last lands back in the game, with 16,188 T before the beam comes round again:</p>
+<figure class="code"><figcaption><code>frame.bal</code> <span>the frame, from the last line to the first</span> <small>26 lines</small></figcaption><pre tabindex="0"><code><span class="l">frame:</span>
+@frame GAP_T
+        ld a,(cRail)            <span class="c">; below the field, and above it: the rail</span>
+        out ($FE),a
+        ld sp,STACK
+        ld a,(leave)
+        or a
+        @exitif nz,newPage
+        @call think
+        @call drawAll
+        @call sound
+        ld a,(cBall)
+        ld d,a
+        ld a,(cBg)
+        ld e,a
+        ld a,(cL)
+        ld h,a
+        ld a,(cR)
+        ld l,a
+        ld bc,$00FE
+        @fill
+        out (c),e
+        ld sp,LIST
+@cost 10
+        ret
+@endcost</code></pre></figure>
+<p>The game's own code is written in a dialect of ours: <code>@if</code> and <code>@call</code> pad every way through it to the same length, so the frame always takes exactly 70,908 T and the lines stay in step with the beam.</p>
+<p>The border changes colour only in steps of 8 pixels, so a ball that moved smoothly would jump. Instead it's a block with a bulge on each side, and how tall the bulges are says how far it is between two steps. The eye reads that as a ball in between. On the screen in the middle the ball is drawn the same shape, so nothing changes as it crosses.</p>
+      <h2>Watching it</h2>
+      <p>Emulators show the whole border. A real television trims the edges of the picture: the bats' faces are 16 pixels out from the screen, but their backs, 40 out, may be cut off on some sets.</p>
+      <h2>Credits</h2>
+      <p>Game by Lawsyal.</p>
+      <h2>How it was checked</h2>
+      <p>In our own emulator, every frame is compared with what the picture should be, worked out separately, pixel by pixel as the beam draws it: the ball at every place across the whole picture, with and without bats, and about 100,000 frames of the game playing itself, against one player, two, a joystick and keys pressed at random. Every way through the code takes the same time, and the picture is right on machines whose beams are up to 40 T-states early or late. The tape is loaded through the 128K's own ROM. It has been played in ZX Spin and Retro Virtual Machine, clean in both; it hasn't yet been tried on a real 128K.</p>
+    </div>
+    <aside class="card numbers">
+      <h3>The numbers</h3>
+      <dl><dt>Machine</dt><dd>128K or +2</dd><dt>Players</dt><dd>one against the machine, or two</dd><dt>Winning</dt><dd>first to seven</dd><dt>The field</dt><dd>240 lines, every one timed</dd><dt>A line</dt><dd>one of 458 routines, 228 T each</dd><dt>Controls</dt><dd>keys or a Kempston joystick</dd></dl>
+    </aside>
+  </div>
+</section>
+
+<section id="screens" class="wrap">
+  <p class="eyebrow">Screens</p>
+  <h2>As our emulator draws it</h2>
+  <p class="sub">Full frames, border and all. Click a picture to see it bigger.</p>
+  <div class="gallery">
+    <a class="shot" href="../../shots/the-game/title.png" data-caption="The title, with the bats already out in the border, playing itself until somebody presses a key."><img src="../../shots/the-game/title.png" width="704" height="576" loading="lazy" alt="FULL BLEED in cyan, yellow and magenta letters with a black ball over the B, the keys under it, a cyan bat in the left border and a magenta one in the right, yellow rails above and below"></a>
+    <a class="shot" href="../../shots/the-game/game.png" data-caption="The ball off the edge of the screen, out in the border, just short of the magenta bat."><img src="../../shots/the-game/game.png" width="704" height="576" loading="lazy" alt="A grey field from edge to edge of the picture with yellow rails, a cyan bat at the far left and a black ball touching a magenta bat at the far right, both outside the screen, the score 0 0 and a crosshair in the middle"></a>
+    <a class="shot" href="../../shots/the-game/gone.png" data-caption="Past the cyan bat, and nearly gone."><img src="../../shots/the-game/gone.png" width="704" height="576" loading="lazy" alt="The ball at the very left edge of the picture, above the cyan bat"></a>
+    <a class="shot" href="../../shots/the-game/top.png" data-caption="The ball crosses the top border as easily as the sides."><img src="../../shots/the-game/top.png" width="704" height="576" loading="lazy" alt="The ball above the top of the screen, in the border, under the yellow rail"></a>
+    <a class="shot" href="../../shots/the-game/point.png" data-caption="A point: the rails take the colour of whoever won it."><img src="../../shots/the-game/point.png" width="704" height="576" loading="lazy" alt="The score 3 in magenta, the rails above and below now cyan"></a>
+    <a class="shot" href="../../shots/the-game/result.png" data-caption="First to seven."><img src="../../shots/the-game/result.png" width="704" height="576" loading="lazy" alt="The score 6 7 and MAGENTA WINS in big letters between the two bats"></a>
+    <a class="shot wide" href="../../shots/the-game/crossing.png" data-caption="Frame by frame, as the beam drew it: the ball crossing from the screen into the left border and back. Its bulges grow and shrink with where it is between two of the border's 8-pixel steps."><img src="../../shots/the-game/crossing.png" width="1368" height="768" loading="lazy" alt="Sixteen small frames in a grid: a black ball with bulges on its sides moving left to a cyan bat and back"></a>
+  </div>
+</section>
+
+<section id="download" class="wrap">
+  <div class="card download">
+    <div>
+      <p class="eyebrow">Download</p>
+      <h2>Load it yourself</h2>
+      <p>For the 128K. One tape, about two minutes at normal speed. It loads through the ROM, so instant loading is fine.</p>
+      <p class="meta"><code>full-bleed.tap</code>, 20 KB, built 21 December 2026</p>
+      <div class="actions"><a class="btn" href="../../files/full-bleed.tap" download>Download the .tap <small>20 KB</small></a></div>
+    </div>
+    <ol class="steps">
+      <li><b>In an emulator</b> (ZX Spin, Retro Virtual Machine, Fuse and others): choose a 128K or +2, not a +2A or +3, open the <code>.tap</code> and pick <b>Tape Loader</b>. Show the whole border.</li>
+      <li><b>On a real 128K or +2:</b> choose <b>Tape Loader</b> and play the tape.</li>
+      <li><b>Then press 1 or 2.</b> Q and A move the left bat, P and L the right; a Kempston joystick works too.</li>
+    </ol>
+  </div>
+</section>
+
+<nav class="wrap pager" aria-label="Other demos">
+  <span></span>
+  <span></span>
+</nav>
+</main>
+
+<footer class="wrap foot">
+  <img src="../../icon.png" width="24" height="24" alt="">
+  <div>
+    <p>FULL BLEED is a game by Lawsyal for the 128K ZX Spectrum, written in Z80 assembly with our own assembler and emulator. From the maker of <a href="https://mikeynma.github.io/borders-and-loaders/">Borders &amp; Loaders</a> (more that happens in the border), <a href="https://mikeynma.github.io/pilot-tone/">PILOT TONE</a> and <a href="https://mikeynma.github.io/next/">games for the ZX Spectrum Next</a>.</p>
+    <p class="small">The game, its pictures and sounds are original. Text in Geist, under the SIL Open Font License.</p>
+  </div>
+</footer>
+<dialog class="lightbox" aria-label="Screenshot">
+  <figure><div class="lb-view"><img alt=""></div><figcaption></figcaption></figure>
+  <div class="lb-zoom" role="group" aria-label="Zoom">
+    <button type="button" class="lb-out" aria-label="Zoom out">&minus;</button>
+    <button type="button" class="lb-fit" aria-label="Fit it to the screen">Fit</button>
+    <button type="button" class="lb-in" aria-label="Zoom in">+</button>
+  </div>
+  <button class="lb-btn lb-prev" type="button" aria-label="Previous picture">&lsaquo;</button>
+  <button class="lb-btn lb-next" type="button" aria-label="Next picture">&rsaquo;</button>
+  <button class="lb-btn lb-close" type="button" autofocus aria-label="Close">&times;</button>
+</dialog>
+<script src="../../site.js"></script>
+</body>
+</html>
