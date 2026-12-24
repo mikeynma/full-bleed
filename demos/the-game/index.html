@@ -41,7 +41,7 @@
     <h1 class="title">FULL BLEED: bat and ball across the whole TV</h1>
     <p class="lead">Bat and ball for the 128K Spectrum, played across the whole television picture. The bats stand in the border, and the ball flies off the screen into the border and back with no seam. One player against the machine, or two.</p>
     <p>A Spectrum's picture is a screen in the middle with a plain coloured border round it, and games keep to the screen. FULL BLEED uses all of it. The name is a printer's term for a picture that runs right off the edge of the page; the colours are a printer's too: cyan, magenta, yellow and black.</p>
-    <div class="actions"><a class="btn" href="../../files/full-bleed.tap" download>Download the .tap <small>20 KB</small></a></div>
+    <div class="actions"><a class="btn" href="../../files/full-bleed.tap" download>Download the .tap <small>16 KB</small></a></div>
   </div>
   <figure class="hero-shot">
     <video src="../../videos/the-game.mp4" poster="../../shots/the-game/title.png" width="1056" height="864" muted loop playsinline controls preload="metadata" aria-label="FULL BLEED: bat and ball across the whole TV: A game, filmed in our own emulator: the title plays itself, then a rally or two"></video>
@@ -103,12 +103,14 @@
 @endcost</code></pre></figure>
 <p>The game's own code is written in a dialect of ours: <code>@if</code> and <code>@call</code> pad every way through it to the same length, so the frame always takes exactly 70,908 T and the lines stay in step with the beam.</p>
 <p>The border changes colour only in steps of 8 pixels, so a ball that moved smoothly would jump. Instead it's a block with a bulge on each side, and how tall the bulges are says how far it is between two steps. The eye reads that as a ball in between. On the screen in the middle the ball is drawn the same shape, so nothing changes as it crosses.</p>
+      <h2>The loading screen</h2>
+      <p>It comes in the way a printer would print it: the cyan first, then the magenta, the yellow and the black. The paper and the border are the same grey, so until the tape's stripes start again the picture has no edge.</p><p>The screen and the game are both packed on the tape. That makes the load 104 seconds, where it was 129 with no loading screen at all.</p>
       <h2>Watching it</h2>
       <p>Emulators show the whole border. A real television trims the edges of the picture: the bats' faces are 16 pixels out from the screen, but their backs, 40 out, may be cut off on some sets.</p>
       <h2>Credits</h2>
       <p>Game by Lawsyal.</p>
       <h2>How it was checked</h2>
-      <p>In our own emulator, every frame is compared with what the picture should be, worked out separately, pixel by pixel as the beam draws it: the ball at every place across the whole picture, with and without bats, and about 100,000 frames of the game playing itself, against one player, two, a joystick and keys pressed at random. Every way through the code takes the same time, and the picture is right on machines whose beams are up to 40 T-states early or late. The tape is loaded through the 128K's own ROM. It has been played in ZX Spin and Retro Virtual Machine, clean in both; it hasn't yet been tried on a real 128K.</p>
+      <p>In our own emulator, every frame is compared with what the picture should be, worked out separately, pixel by pixel as the beam draws it: the ball at every place across the whole picture, with and without bats, and about 100,000 frames of the game playing itself, against one player, two, a joystick and keys pressed at random. Every way through the code takes the same time, and the picture is right on machines whose beams are up to 40 T-states early or late. The tape is loaded through the 128K's own ROM, over a memory full of rubbish, and every byte it unpacks is compared with the original. The game has been played in ZX Spin and Retro Virtual Machine, clean in both; the new tape, with the same game on it, has only been loaded in our own emulator so far, and neither has been tried on a real 128K.</p>
     </div>
     <aside class="card numbers">
       <h3>The numbers</h3>
@@ -123,6 +125,7 @@
   <p class="sub">Full frames, border and all. Click a picture to see it bigger.</p>
   <div class="gallery">
     <a class="shot" href="../../shots/the-game/title.png" data-caption="The title, with the bats already out in the border, playing itself until somebody presses a key."><img src="../../shots/the-game/title.png" width="704" height="576" loading="lazy" alt="FULL BLEED in cyan, yellow and magenta letters with a black ball over the B, the keys under it, a cyan bat in the left border and a magenta one in the right, yellow rails above and below"></a>
+    <a class="shot" href="../../shots/the-game/loading.png" data-caption="The loading screen: the whole TV picture in miniature, with marks where a Spectrum's screen ends, and the bats and the ball outside them."><img src="../../shots/the-game/loading.png" width="704" height="576" loading="lazy" alt="FULL BLEED in big cyan, magenta and yellow letters on grey, a cyan bat and a magenta one outside four corner marks, a trail of growing black dots from one bat to the ball beside the other, and yellow bands above and below that break up into printer's dots"></a>
     <a class="shot" href="../../shots/the-game/game.png" data-caption="The ball off the edge of the screen, out in the border, just short of the magenta bat."><img src="../../shots/the-game/game.png" width="704" height="576" loading="lazy" alt="A grey field from edge to edge of the picture with yellow rails, a cyan bat at the far left and a black ball touching a magenta bat at the far right, both outside the screen, the score 0 0 and a crosshair in the middle"></a>
     <a class="shot" href="../../shots/the-game/gone.png" data-caption="Past the cyan bat, and nearly gone."><img src="../../shots/the-game/gone.png" width="704" height="576" loading="lazy" alt="The ball at the very left edge of the picture, above the cyan bat"></a>
     <a class="shot" href="../../shots/the-game/top.png" data-caption="The ball crosses the top border as easily as the sides."><img src="../../shots/the-game/top.png" width="704" height="576" loading="lazy" alt="The ball above the top of the screen, in the border, under the yellow rail"></a>
@@ -137,13 +140,13 @@
     <div>
       <p class="eyebrow">Download</p>
       <h2>Load it yourself</h2>
-      <p>For the 128K. One tape, about two minutes at normal speed. It loads through the ROM, so instant loading is fine.</p>
-      <p class="meta"><code>full-bleed.tap</code>, 20 KB, built 21 December 2026</p>
-      <div class="actions"><a class="btn" href="../../files/full-bleed.tap" download>Download the .tap <small>20 KB</small></a></div>
+      <p>For the 128K. One tape, 104 seconds at normal speed. It loads through the ROM, so instant loading is fine.</p>
+      <p class="meta"><code>full-bleed.tap</code>, 16 KB, built 24 December 2026</p>
+      <div class="actions"><a class="btn" href="../../files/full-bleed.tap" download>Download the .tap <small>16 KB</small></a></div>
     </div>
     <ol class="steps">
       <li><b>In an emulator</b> (ZX Spin, Retro Virtual Machine, Fuse and others): choose a 128K or +2, not a +2A or +3, open the <code>.tap</code> and pick <b>Tape Loader</b>. Show the whole border.</li>
-      <li><b>On a real 128K or +2:</b> choose <b>Tape Loader</b> and play the tape.</li>
+      <li><b>On a real 128K or +2:</b> choose <b>Tape Loader</b> and play the tape. Not 48 BASIC: that locks away the memory the game needs.</li>
       <li><b>Then press 1 or 2.</b> Q and A move the left bat, P and L the right; a Kempston joystick works too.</li>
     </ol>
   </div>
